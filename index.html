@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>No Button Test</title>
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ffccd5;
+  margin: 0;
+}
+button {
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+#yes { background: #00ffb3; }
+#no { background: #ff4d4d; position: absolute; }
+#container { position: relative; width: 300px; height: 100px; }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <button id="yes">Yes 😍</button>
+  <button id="no">No 🙈</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+function jumpNoNearYes() {
+  const offset = 50; // ~5cm
+  const yesRect = yesBtn.getBoundingClientRect();
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+  const maxX = window.innerWidth - btnWidth;
+  const maxY = window.innerHeight - btnHeight;
+
+  // Move NO around YES randomly by offset
+  let newX = yesRect.left + (Math.random() > 0.5 ? offset : -offset);
+  let newY = yesRect.top + (Math.random() > 0.5 ? offset : -offset);
+
+  // Keep NO fully visible
+  newX = Math.min(Math.max(0, newX), maxX);
+  newY = Math.min(Math.max(0, newY), maxY);
+
+  noBtn.style.left = newX + "px";
+  noBtn.style.top = newY + "px";
+}
+
+noBtn.addEventListener("mouseenter", jumpNoNearYes);
+noBtn.addEventListener("touchstart", jumpNoNearYes);
+</script>
+
+</body>
+</html>
